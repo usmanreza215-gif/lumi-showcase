@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unpack site source
-        run: base64 -d site-src.tar.gz.b64 > /tmp/site-src.tar.gz && tar -xzf /tmp/site-src.tar.gz -C .
+        run: cat bundle/part-* | base64 -d > /tmp/site-src.tar.gz && tar -xzf /tmp/site-src.tar.gz -C .
       - uses: actions/setup-node@v4
         with:
           node-version: 22
