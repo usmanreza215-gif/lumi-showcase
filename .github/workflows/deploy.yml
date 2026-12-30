@@ -21,6 +21,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack site source
         run: cat bundle/part-* | base64 -d > /tmp/site-src.tar.gz && tar -xzf /tmp/site-src.tar.gz -C .
+      - name: Apply content update
+        run: cat update/part-* | base64 -d > /tmp/update.tar.gz && tar -xzf /tmp/update.tar.gz -C .
       - uses: actions/setup-node@v4
         with:
           node-version: 22
